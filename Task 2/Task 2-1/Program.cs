@@ -15,6 +15,8 @@ namespace Task_2_1
         /// </summary>
         enum Action
         {
+            /// <summary>Значение по умолчанию: выбор ещё не сделан.</summary>
+            None = 0,
             /// <summary>Цилиндр: известны радиус основания и высота.</summary>
             Cylinder = 1,
             /// <summary>Конус: известны радиус основания и образующая.</summary>
@@ -56,6 +58,9 @@ namespace Task_2_1
                         Console.WriteLine("Площадь полной поверхности конуса S = " + GetConeSurface(radius, slant));
                         break;
                     }
+                case Action.None:
+                    Console.WriteLine("Ошибка: тип вычисления не выбран.");
+                    break;
                 default:
                     Console.WriteLine("Ошибка: тип вычисления выбран неверно.");
                     break;
@@ -70,15 +75,17 @@ namespace Task_2_1
         static Action GetActionType()
         {
             Console.WriteLine("Выберите тип вычисления:");
-            Console.WriteLine("1 - цилиндр (радиус основания и высота)");
-            Console.WriteLine("2 - конус (радиус основания и образующая)");
+            Console.WriteLine((int)Action.Cylinder + " - " + Action.Cylinder
+                + " (цилиндр: радиус основания и высота)");
+            Console.WriteLine((int)Action.Cone + " - " + Action.Cone
+                + " (конус: радиус основания и образующая)");
             Console.Write("Ваш выбор: ");
 
             string input = Console.ReadLine();
-            Action result;
-            if (!Enum.TryParse<Action>(input, out result) || !Enum.IsDefined(typeof(Action), result))
+            if (!Enum.TryParse(input, true, out Action result) || result == Action.None
+                || !Enum.IsDefined(typeof(Action), result))
             {
-                Console.WriteLine("Ошибка: нужно ввести 1 или 2.");
+                Console.WriteLine("Ошибка: нужно ввести 1 или 2 либо имя значения перечисления Action.");
                 Environment.Exit(1);
             }
             return result;
@@ -95,8 +102,7 @@ namespace Task_2_1
             Console.Write(message);
             string input = Console.ReadLine();
 
-            double result;
-            if (!double.TryParse(input, out result))
+            if (!double.TryParse(input, out double result))
             {
                 Console.WriteLine("Ошибка: число введено неверно.");
                 Environment.Exit(1);

@@ -33,8 +33,7 @@ namespace Task_2_2
             Console.Write("Введите возраст человека (полных лет): ");
             string input = Console.ReadLine();
 
-            int age;
-            if (!int.TryParse(input, out age))
+            if (!int.TryParse(input, out int age))
             {
                 Console.WriteLine("Ошибка: возраст нужно ввести целым числом.");
                 Environment.Exit(1);
@@ -60,23 +59,24 @@ namespace Task_2_2
         /// <returns>Название категории билета.</returns>
         static string GetTicketCategory(int age)
         {
-            int code;
+            // 0 - бесплатный билет: это значение по умолчанию для возраста младше 7 лет,
+            // остальные коды категории выбираются во вложенном if-else.
+            int code = 0;
 
-            if (age < 7)
+            if (age >= 7)
             {
-                code = 0;
-            }
-            else if (age <= 17)
-            {
-                code = 1;
-            }
-            else if (age <= 65)
-            {
-                code = 2;
-            }
-            else
-            {
-                code = 3;
+                if (age <= 17)
+                {
+                    code = 1;
+                }
+                else if (age <= 65)
+                {
+                    code = 2;
+                }
+                else
+                {
+                    code = 3;
+                }
             }
 
             switch (code)
